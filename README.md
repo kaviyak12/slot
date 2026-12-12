@@ -1,5 +1,5 @@
 # Ex02 Time Table
-## Date:22/10/2026
+## Date:22/10/2026 
 
 ## AIM
 To write a html webpage page to display your slot timetable.
@@ -28,225 +28,191 @@ Execute the program using runserver command.
 
 ## PROGRAM
 
-'''
+```
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>College Slot Timetable</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Weekly Timetable</title>
 
-    <style>
-        body {
-            background-color: white;
-            font-family: "Times New Roman", serif;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-        .header {
-            text-align: center;
-            margin-top: 20px;
-        }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #f3f6f9;
+      color: #19324d;
+    }
 
-        .header img {
-            width: 380px;
-            height: 100px;
-            object-fit: contain;
-        }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
 
-        h3 {
-            text-align: center;
-            margin-top: 15px;
-        }
+    .week {
+      margin: 0 0 20px;
+      color: #667b8d;
+    }
 
-        table {
-            border-collapse: collapse;
-            margin: 20px auto;
-            text-align: center;
-            width: 75%;
-            border: 4px solid #777;
-        }
+    .table-container {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #d4dce3;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px #18324d12;
+    }
 
-        th {
-            background-color: yellow;
-            padding: 10px;
-            border: 2px solid #777;
-        }
+    table {
+      width: 100%;
+      min-width: 850px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
 
-        td {
-            background-color: #00CED1;
-            padding: 12px;
-            border: 2px solid #777;
-            font-size: 14px;
-            font-weight: bold;
-        }
+    th,
+    td {
+      height: 70px;
+      padding: 8px;
+      border: 1px solid #d7dfe5;
+      vertical-align: top;
+    }
 
-        .time {
-            background-color: yellow;
-            font-weight: bold;
-        }
+    thead th {
+      height: auto;
+      padding: 14px 8px;
+      background: #eaf1f6;
+      color: #59758c;
+      text-align: center;
+    }
 
-        .lunch {
-            background-color: #00CED1;
-            font-weight: bold;
-            letter-spacing: 3px;
-        }
+    .time {
+      width: 100px;
+      background: #eaf1f6;
+      color: #59758c;
+      text-align: right;
+      vertical-align: middle;
+    }
 
-        .details {
-            width: 55%;
-            margin-top: 25px;
-        }
+    .class {
+      display: block;
+      min-height: 54px;
+      padding: 8px;
+      border: 1px solid #4d9cc5;
+      border-radius: 4px;
+      background: #78abc5;
+      color: white;
+      font-size: 14px;
+      line-height: 1.35;
+    }
 
-        .details th,
-        .details td {
-            background-color: white;
-            padding: 7px;
-            border: 1px solid black;
-            text-align: left;
-        }
+    .empty {
+      background: #fff;
+    }
 
-        .details th {
-            text-align: center;
-        }
-    </style>
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <h1>My Weekly Timetable</h1>
+  <p class="week">Week: December 6–12, 2026</p>
 
-    <!-- COLLEGE LOGO -->
-    <div class="header">
-        <img src="/static/logo.png" alt="College Logo">
-        <h2>MY COLLEGE</h2>
-    </div>
-
-    <!-- MAIN TIMETABLE -->
-    <h3>WEEKLY SLOT TIME TABLE - 2026</h3>
-
+  <div class="table-container">
     <table>
-
+      <thead>
         <tr>
-            <th>Day/Time</th>
-            <th>Monday</th>
-            <th>Tuesday</th>
-            <th>Wednesday</th>
-            <th>Thursday</th>
-            <th>Friday</th>
-            <th>Saturday</th>
+          <th class="time">Time</th>
+          <th>Sunday<br>12/6</th>
+          <th>Monday<br>12/7</th>
+          <th>Tuesday<br>12/8</th>
+          <th>Wednesday<br>12/9</th>
+          <th>Thursday<br>12/10</th>
+          <th>Friday<br>12/11</th>
+          <th>Saturday<br>12/12</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th class="time">8:00 am</th>
+          <td class="empty"></td>
+          <td rowspan="2"><span class="class">Digital Electronics</span></td>
+          <td rowspan="4"><span class="class">Calculus and Matrix Algebra</span></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td rowspan="2"><span class="class">Python Programming</span></td>
+          <td class="empty"></td>
         </tr>
 
         <tr>
-            <td class="time">8-9 AM</td>
-            <td>Digital Electronics</td>
-            <td>Calculus and Matrix Algebra</td>
-            <td>FREE SLOT</td>
-            <td>FREE SLOT</td>
-            <td>Python Programming</td>
-            <td>FREE SLOT</td>
+          <th class="time">9:00 am</th>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
         </tr>
 
         <tr>
-            <td class="time">9-10 AM</td>
-            <td>Digital Electronics</td>
-            <td>Calculus and Matrix Algebra</td>
-            <td>FREE SLOT</td>
-            <td>FREE SLOT</td>
-            <td>Python Programming</td>
-            <td>FREE SLOT</td>
+          <th class="time">10:00 am</th>
+          <td class="empty"></td>
+          <td rowspan="2"><span class="class">Python Programming</span></td>
+          <td class="empty"></td>
+          <td rowspan="2"><span class="class">Public Speaking</span></td>
+          <td class="empty"></td>
+          <td rowspan="2"><span class="class">Digital Electronics</span></td>
         </tr>
 
         <tr>
-            <td class="time">10-11 AM</td>
-            <td>Python Programming</td>
-            <td>Calculus and Matrix Algebra</td>
-            <td>FREE SLOT</td>
-            <td>Public Speaking</td>
-            <td>FREE SLOT</td>
-            <td>Digital Electronics</td>
+          <th class="time">11:00 am</th>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
         </tr>
 
         <tr>
-            <td class="time">11-12 PM</td>
-            <td>Python Programming</td>
-            <td>Calculus and Matrix Algebra</td>
-            <td>FREE SLOT</td>
-            <td>Public Speaking</td>
-            <td>FREE SLOT</td>
-            <td>Digital Electronics</td>
+          <th class="time">12:00 pm</th>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td class="empty"></td>
         </tr>
 
         <tr>
-            <td class="time">12-1 PM</td>
-            <td colspan="6" class="lunch">L U N C H</td>
+          <th class="time">1:00 pm</th>
+          <td class="empty"></td>
+          <td class="empty"></td>
+          <td><span class="class">Fundamentals of Web Application</span></td>
+          <td><span class="class">Mentor Meet</span></td>
+          <td><span class="class">Fundamentals of Web Application</span></td>
+          <td class="empty"></td>
+          <td><span class="class">Public Speaking</span></td>
         </tr>
-
-        <tr>
-            <td class="time">1-2 PM</td>
-            <td>FREE SLOT</td>
-            <td>Fundamentals of Web Applications</td>
-            <td>Mentor Meet</td>
-            <td>Fundamentals of Web Applications</td>
-            <td>FREE SLOT</td>
-            <td>Public Speaking</td>
-        </tr>
-
-        <tr>
-            <td class="time">2-3 PM</td>
-            <td>FREE SLOT</td>
-            <td>Fundamentals of Web Applications</td>
-            <td>Mentor Meet</td>
-            <td>Fundamentals of Web Applications</td>
-            <td>FREE SLOT</td>
-            <td>Public Speaking</td>
-        </tr>
-
+      </tbody>
     </table>
-
-    <!-- SUBJECT DETAILS -->
-    <h3>SUBJECT DETAILS</h3>
-
-    <table class="details">
-
-        <tr>
-            <th>S.No.</th>
-            <th>Subject Name</th>
-        </tr>
-
-        <tr>
-            <td>1</td>
-            <td>Digital Electronics</td>
-        </tr>
-
-        <tr>
-            <td>2</td>
-            <td>Python Programming</td>
-        </tr>
-
-        <tr>
-            <td>3</td>
-            <td>Calculus and Matrix Algebra</td>
-        </tr>
-
-        <tr>
-            <td>4</td>
-            <td>Fundamentals of Web Applications</td>
-        </tr>
-
-        <tr>
-            <td>5</td>
-            <td>Public Speaking</td>
-        </tr>
-
-        <tr>
-            <td>6</td>
-            <td>Mentor Meet</td>
-        </tr>
-
-    </table>
-
+  </div>
 </body>
-</html>
+</html>>
 
-'''
+```
 
-
+ 
 ## OUTPUT
 
 ![alt text](<Screenshot 2026-12-11 123941.png>)
